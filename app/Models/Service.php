@@ -14,7 +14,11 @@ class Service extends Model
         'content',
         'status',
         'image_url',
-        'icon_url'
-        
+        'icon_url',
+        'meta_title',
+        'meta_description',
+        'canonical_url',
+        'og_title',
+        'og_description'
     ];
 }

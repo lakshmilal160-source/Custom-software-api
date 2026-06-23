@@ -32,7 +32,12 @@ class ServiceController extends Controller
             'icon'  => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:1024',
             'title' => 'nullable|string|max:255',
             'content' => 'nullable|string',
-            'status' => 'nullable|boolean'
+            'status' => 'nullable|boolean',
+            'meta_title' => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string',
+            'canonical_url' => 'nullable|string|max:255',
+            'og_title' => 'nullable|string|max:255',
+            'og_description' => 'nullable|string',
         ]);
         $manager = new ImageManager(new GdDriver());
         //image
@@ -79,7 +84,11 @@ class ServiceController extends Controller
             'content' => $validateData['content'] ?? null,
             'status' => $validateData['status'] ?? true,
             'icon_url'  => $validateData['icon_url'] ?? null,
-
+            'meta_title' => $validateData['meta_title'] ?? null,
+            'meta_description' => $validateData['meta_description'] ?? null,
+            'canonical_url' => $validateData['canonical_url'] ?? null,
+            'og_title' => $validateData['og_title'] ?? null,
+            'og_description' => $validateData['og_description'] ?? null,
         ]);
 
         return response()->json([
@@ -99,7 +108,12 @@ class ServiceController extends Controller
             'icon'  => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:1024',
             'title' => 'nullable|string|max:255',
             'content' => 'nullable|string',
-            'status' => 'nullable|boolean'
+            'status' => 'nullable|boolean',
+            'meta_title' => 'nullable|string|max:255',
+            'meta_description' => 'nullable|string',
+            'canonical_url' => 'nullable|string|max:255',
+            'og_title' => 'nullable|string|max:255',
+            'og_description' => 'nullable|string',
         ]);
 
         $manager = new ImageManager(new GdDriver());
@@ -150,6 +164,11 @@ class ServiceController extends Controller
             'title' => $validateData['title'] ?? $service->title,
             'content' => $validateData['content'] ?? $service->content,
             'status' => $validateData['status'] ?? $service->status,
+            'meta_title' => $validateData['meta_title'] ?? $service->meta_title,
+            'meta_description' => $validateData['meta_description'] ?? $service->meta_description,
+            'canonical_url' => $validateData['canonical_url'] ?? $service->canonical_url,
+            'og_title' => $validateData['og_title'] ?? $service->og_title,
+            'og_description' => $validateData['og_description'] ?? $service->og_description,
         ]);
 
         return response()->json([

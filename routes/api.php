@@ -14,6 +14,7 @@ use App\Http\Controllers\SliderController;
 use App\Http\Controllers\PartnersController;
 use App\Http\Controllers\WebsitePieceController;
 use App\Http\Controllers\SitedetailsController;
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Artisan;
 
 
@@ -30,6 +31,7 @@ Route::get('/sitedetails', [SitedetailsController::class, 'publicView']);
 Route::get('/clients-list', [ClientController::class, 'publicList']);
 Route::get('/countries-code', [CountryCodeController::class, 'index']);
 Route::get('/list-pages',[WebsitePieceController::class,'listPages']);
+Route::get('/pages/slug/{slug}', [PageController::class, 'showBySlug']);
 
 //Routes can be accessed by staff and admin
 
@@ -47,6 +49,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::apiResource('partners', PartnersController::class);
     Route::post('/sitedetails', [SitedetailsController::class, 'store']);
     Route::apiResource('clients', ClientController::class);
+    Route::apiResource('pages', PageController::class);
     Route::put('/clients/{id}/toggle-status', [ClientController::class, 'toggleStatus']);
     Route::put('/services/{id}/toggle-status', [ServiceController::class, 'toggleStatus']);
 });
